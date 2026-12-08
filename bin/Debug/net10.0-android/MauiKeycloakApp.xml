@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MauiKeycloakApp</name>
+    </assembly>
+    <members>
+        <member name="T:MauiKeycloakApp.Auth.AuthConfig">
+            <summary>
+            Keycloak / OpenID Connect settings. Change these to match your Keycloak realm and client.
+            </summary>
+        </member>
+        <member name="T:MauiKeycloakApp.Auth.AuthService">
+            <summary>
+            Handles login, logout, session restore and access-token refresh against Keycloak.
+            Registered as a singleton in MauiProgram.
+            </summary>
+        </member>
+        <member name="P:MauiKeycloakApp.Auth.AuthService.CurrentUser">
+            <summary>The signed-in user's claims (name, email, sub, ...). Null when signed out.</summary>
+        </member>
+        <member name="M:MauiKeycloakApp.Auth.AuthService.LoginAsync">
+            <summary>Opens the Keycloak login page in the system browser.</summary>
+        </member>
+        <member name="M:MauiKeycloakApp.Auth.AuthService.TryRestoreSessionAsync">
+            <summary>
+            Tries to sign the user in silently using a stored refresh token.
+            Returns false if there is no stored session or it has expired.
+            </summary>
+        </member>
+        <member name="M:MauiKeycloakApp.Auth.AuthService.GetAccessTokenAsync">
+            <summary>
+            Returns a valid access token for calling your APIs (Authorization: Bearer ...),
+            refreshing it first if it is about to expire. Null if the session is gone.
+            </summary>
+        </member>
+        <member name="M:MauiKeycloakApp.Auth.AuthService.LogoutAsync">
+            <summary>Ends the Keycloak session and clears local tokens.</summary>
+        </member>
+        <member name="T:MauiKeycloakApp.Auth.WebAuthenticatorBrowser">
+            <summary>
+            Bridges OidcClient to MAUI's WebAuthenticator, which opens the Keycloak login page
+            in the system browser (Custom Tabs on Android, ASWebAuthenticationSession on iOS/Mac)
+            and captures the redirect back to the app.
+            </summary>
+        </member>
+        <member name="T:MauiKeycloakApp.WebAuthenticationCallbackActivity">
+            <summary>
+            Receives the redirect from Keycloak (mauikeycloakapp://callback?code=...)
+            and hands it back to WebAuthenticator.
+            </summary>
+        </member>
+        <member name="T:MauiKeycloakApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

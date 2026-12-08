@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- For local dev against http:// Keycloak, add android:usesCleartextTraffic="true" to <application>.
+	     Don't ship that to production. -->
+	<application android:usesCleartextTraffic="true" android:theme="@style/Maui.MainTheme.NoActionBar" android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true"></application>
+
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+	<!-- Required on Android 11+ so WebAuthenticator can find a browser that supports Custom Tabs. -->
+	<queries>
+		<intent>
+			<action android:name="android.support.customtabs.action.CustomTabsService" />
+		</intent>
+	</queries>
+</manifest>

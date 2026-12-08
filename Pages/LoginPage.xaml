@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiKeycloakApp.Pages.LoginPage"
+             Title="Sign in">
+
+    <Grid Padding="32" RowDefinitions="*,Auto,*">
+        <VerticalStackLayout Grid.Row="1" Spacing="20" MaximumWidthRequest="400">
+
+            <Label Text="Welcome"
+                   Style="{StaticResource Headline}" />
+            <Label Text="Sign in with your organisation account to continue."
+                   Style="{StaticResource SubHeadline}" />
+
+            <Button x:Name="LoginButton"
+                    Text="Sign in with Keycloak"
+                    Clicked="OnLoginClicked" />
+
+            <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" />
+
+            <Label x:Name="ErrorLabel"
+                   IsVisible="False"
+                   TextColor="{StaticResource Error}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

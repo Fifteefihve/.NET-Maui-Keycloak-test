@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="MauiKeycloakApp.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:MauiKeycloakApp.Pages"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.NavBarIsVisible="False">
+
+    <!-- Login is the first page. After a successful login we navigate to "//main",
+         which replaces the stack so the user can't go "back" to the login page. -->
+    <ShellContent Route="login" ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+    <!-- The protected part of the app. Turn this into a TabBar or Flyout as the app grows. -->
+    <ShellContent Route="main" ContentTemplate="{DataTemplate pages:MainPage}" />
+
+</Shell>
